@@ -1,0 +1,39 @@
+{
+	"@type":"Process",
+	"Name":"Admin.Organisation-Approval Subsets",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Admin.Organisation-Approval Subsets.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pDimension",
+			"Prompt":"Dimension?",
+			"Value":"Cost Center",
+			"Type":"String"
+		},
+		{
+			"Name":"pSubset",
+			"Prompt":"Subset?",
+			"Value":"Approval",
+			"Type":"String"
+		},
+		{
+			"Name":"pTopElement",
+			"Prompt":"Top Element?",
+			"Value":"Total Cost Center",
+			"Type":"String"
+		},
+		{
+			"Name":"pAlias",
+			"Prompt":"Alias?",
+			"Value":"Cost Center Description",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

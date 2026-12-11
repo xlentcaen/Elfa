@@ -1,0 +1,60 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vMonthFilter=attrs('Calendar', pMonth, 'Caption_default');
+
+vCube='Bonus Actuals';
+vView='zProcess2800'|pMonth;
+vSubset=vView;
+
+SubsetCreate('Calendar',vSubset,1);
+SubsetElementInsert('Calendar',vSubset,pMonth,1);
+
+SubsetCreate('Bonus Actuals Measures',vSubset,1);
+if( pValidation@='N' );
+SubsetElementInsert('Bonus Actuals Measures',vSubset,'Net Line Amount',1);
+SubsetElementInsert('Bonus Actuals Measures',vSubset,'Bonus',1);
+else;
+SubsetElementInsert('Bonus Actuals Measures',vSubset,'Net Line Amount Validation',1);
+SubsetElementInsert('Bonus Actuals Measures',vSubset,'Bonus Validation',1);
+endif;
+
+ViewCreate(vCube,vView,1);
+ViewSubsetAssign(vCube,vView, 'Calendar', vSubset);
+ViewSubsetAssign(vCube,vView, 'Bonus Actuals Measures', vSubset);
+
+ViewZeroOut(vCube,vView);
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+if(Sales=0 & Bonus=0);
+itemskip;
+endif;
+
+
+vKeyAccount=attrs('Cost center',PAOrg,'Key Account');
+
+if(pValidation@='Y');
+CellIncrementN(Sales,'Bonus Actuals',vKeyAccount,YearMonth,'Net Line Amount Validation');
+CellIncrementN(Bonus,'Bonus Actuals',vKeyAccount,YearMonth,'Bonus Validation');
+else;
+CellIncrementN(Sales,'Bonus Actuals',vKeyAccount,YearMonth,'Net Line Amount');
+CellIncrementN(Bonus,'Bonus Actuals',vKeyAccount,YearMonth,'Bonus');
+endif;
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

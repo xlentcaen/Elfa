@@ -1,0 +1,82 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+pVersion='Acc R12';
+
+vCube='PnL Costs';
+vView='z'|getProcessName()|pMonth|pVersion;
+vSubset=vView;
+
+vMonth=CellGetS('Calendar MM',pVersion, pMonth,'SVALUE');
+
+vRecords=0;
+if(ATTRn('Version',pVersion,'Actual Flag')=1 % CellGetN('Control Actual Month',attrs('Calendar', pMonth,'Month') ,pVersion)=1);
+else;
+ProcessQuit();
+endif;
+
+
+
+
+vPeriodFrom=attrs('Calendar', pMonth, 'R12From');
+vPeriodTo=attrs('Calendar', pMonth, 'R12To');
+
+
+SubsetCreate('Version',vSubset,1);
+SubsetElementInsert('Version',vSubset,pVersion,1);
+
+SubsetCreate('Month',vSubset,1);
+SubsetElementInsert('Month',vSubset,vMonth,1);
+
+ViewCreate(vCube,vView,1);
+
+ViewSubsetAssign(vCube,vView, 'Version', vSubset);
+ViewSubsetAssign(vCube,vView, 'Month', vSubset);
+
+ViewZeroOut(vCube,vView);
+
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+if(Amount=0);
+itemskip;
+endif;
+
+
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vRecords=vRecords+1;
+CellIncrementN(Amount,vCube,CostCenter,Account,vMonth,pVersion);
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+#Process Statistics
+#vRecords=0;
+#vRecords=vRecords+1;
+vDivision='Common';
+
+
+vClient=if( DIMIX('}Clients',TM1User() )<>0, attrs('}Clients',TM1User(), '}TM1_DefaultDisplayValue'), TM1User);
+
+CellPutS(vClient ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth ,'Who');
+CellPutS(TIMST(NOW(), '\Y-\m-\d \h:\i') ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'When');
+CellPutS(getProcessErrorFilename ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Error');
+CellIncrementN(1 ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Runs #');
+CellIncrementN(vRecords ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Records #');
+
+
+
+SaveDataAll;
+#endregion

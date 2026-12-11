@@ -1,0 +1,50 @@
+{
+	"@type":"Process",
+	"Name":"Admin.Organisation-Security",
+	"HasSecurityAccess":true,
+	"Code@Code.link":"Admin.Organisation-Security.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"ASCII",
+		"asciiDecimalSeparator":",",
+		"asciiDelimiterChar":";",
+		"asciiDelimiterType":"Character",
+		"asciiHeaderRecords":1,
+		"asciiQuoteCharacter":"\"",
+		"asciiThousandSeparator":" ",
+		"dataSourceNameForClient":"C:\\1TM1Elfa\\TM1 Elfa\\Security\\DataSecurity.csv",
+		"dataSourceNameForServer":"C:\\1TM1Elfa\\TM1 Elfa\\Security\\DataSecurity.csv"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"Element",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Group",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Dimension",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

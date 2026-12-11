@@ -1,0 +1,43 @@
+{
+	"@type":"Process",
+	"Name":"Dimension.GL Account",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Dimension.GL Account.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=825\fVarDimension=GL Account\fVarDimAction=Skapa om\fVarElemType=Numerisk\fVarDimElemSortType=BYHIERARCHY\fVarDimElemSortSense=ASCENDING\f",
+		"VarType=32\fColType=827\f",
+		"VarName=vAccount_Description\fVarType=32\fColType=841\fVarFormula=vAccount_Description=Account | ' ' |Description;:\fVarFormulaDestination=BOTH\fAttributeDim=GL Account\fAttributeElemVar=Account\fAttributeAction=Uppdatera\fAttributeName=Account Description\fAttributeType=Alias\f",
+		"VarName=vTotal_Accounts\fVarType=32\fColType=858\fVarFormula=vTotal_Accounts='Total Account';:\fVarFormulaDestination=BOTH\fConsolidationDim=GL Account\fConsolidationChildVar=Account\fConsolidationChildWeight=1.000000\fComponentSortType=BYNAME\fComponentSortSense=ASCENDING\f",
+		"VarName=vAccount\fVarType=32\fColType=827\fVarFormula=vAccount=Account;:\fVarFormulaDestination=BOTH\f"
+	],
+	"DataSource":
+	{
+		"Type":"ODBC",
+		"dataSourceNameForClient":"ELFA DataMArts PROD",
+		"dataSourceNameForServer":"ELFA DataMArts PROD",
+		"password":"bxm\\NeABrXkQ@?wx2WBwGb1N=Jg:hpDX\\^b:KfC_\\^]^JtGO^nw10G<p<0AEenyV`l3mZ^7Qo3nZIL8\\`z`ipL?tPrUhO>@7zfXTI`FsJRfFgcnyCV4iLC;AKhr=QO@5SJo5qzsb6ttd[DPRp=vBQ=xEI==Z7hjnh5WA7_tAXduvM8QpY;:`@yMx?@6W=YZI=cyb^h9_",
+		"query":"SELECT DISTINCT\r\n      RTRIM([Dim_Account].[Accounting identity]) AS Account\r\n      ,[Description]\r\nFROM [Dim_Account]\r\nWHERE \r\n\t[Dim_Account].[Accounting identity] between '3000' and '7999'\r\n\tAND Division = '   '",
+		"userName":"bpwservice",
+		"usesUnicode":true
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"Account",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Description",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

@@ -1,0 +1,148 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vYear=attrs('Version', pVersion,'VersionYear');
+vCube='BalanceSheet Base';
+vView='z'|GetProcessName()|pMonth;
+vSubset=vView;
+
+vMonth=DimensionElementPrincipalName('Month',pMonth);
+vCalendar=attrs('Version',pVersion,'VersionYear')|vMonth;
+
+vRecords=0;
+
+vFile=GetProcessErrorFileDirectory|'\'|getProcessName()|pMonth|'.csv';
+vRowCount=0;
+DatasourceASCIIDelimiter=';';
+DatasourceASCIIDecimalSeparator=',';
+
+SubsetCreate('Version',vSubset,1);
+SubsetElementInsert('Version',vSubset,pVersion,1);
+
+SubsetCreate('Month',vSubset,1);
+SubsetElementInsert('Month',vSubset,attrs('Calendar', pMonth,'Month'),1);
+
+SubsetCreate('Amount',vSubset,1);
+SubsetElementInsert('Amount',vSubset,'Transactions',1);
+
+SubsetCreate('Account BS',vSubset,1);
+iAccount=DIMNM('Account BS',1);
+while(iAccount@<>'' );
+if( DTYPE('Account BS',iAccount)@='N' & DIMIX('Account MUC', iAccount)<>0 );SubsetElementInsert('Account BS',vSubset,iAccount,1);endif;
+iAccount=DNEXT('Account BS',iAccount);
+end;
+
+
+ViewCreate(vCube,vView,1);
+ViewSubsetAssign(vCube,vView, 'Version', vSubset);
+ViewSubsetAssign(vCube,vView, 'Month',vSubset);
+ViewSubsetAssign(vCube,vView, 'Amount', vSubset);
+ViewSubsetAssign(vCube,vView, 'Account BS', vSubset);
+
+ViewZeroOut(vCube,vView);
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+vVersion=pVersion;
+#****End: Generated Statements****
+
+
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+vVersion=pVersion;
+#****End: Generated Statements****
+
+vDim1=Dim1;
+vDim2=Dim2;
+vDivision=Division;
+vAccount=vDim1;
+
+vCounterCostcenter='';
+vTransCurrency='';
+
+vRecords=vRecords+1;
+
+if( DIMIX('Account MUC', vAccount)=0); itemskip;endif;
+
+#1. Counterpart
+if( DIMIX('Counterpart', vDim2)<>0 );
+vCostcenter=vDivision|' - '|vDim2;
+vTransCurrency=CellGetS('BalanceSheet Settings', vAccount, vCostCenter, 'Currency');
+vCounterCostcenter=CellGetS('BalanceSheet Settings', vAccount, vCostCenter, 'Counterpart');
+
+elseif( DIMIX('Cost center', vDivision|' - '|vDim2)<>0 );
+
+#2. BU
+if( CellGetS('BalanceSheet Mapping Yearly', vDim1, vDivision|' - '|vDim2, vYear,'Business Unit Mapping' )@<>'' ); 
+vCostcenter=vDivision|' - '|vDim2; 
+else; 
+vCostcenter=vDivision|' - undef'; 
+endif;
+
+else;
+#3. Other
+vCostcenter=vDivision|' - undef';
+endif;
+
+vCCRAccount=CellGetS('BalanceSheet Mapping Yearly', vAccount, vCostcenter, vYear,'CCR Account ID' );
+vLocalCurrency=attrs('Cost center', vCostcenter, 'Currency');
+vTransCurrencyGL=Currency;
+
+if(vRowCount=0);
+asciioutput(vFile, 'Row', 'Type', 'AccountM3', 'CostCenter', 'Period', 'TransCurr', 'GLTransCurr', 'LocalAmount', 'TransAmount' );
+endif;
+vRowCount=vRowCount+1;
+
+
+
+############################################################
+if( attrs('CCR Account All', vCCRAccount,'Intercompany')@='J' & CellGetS('BalanceSheet Settings', vAccount, vCostCenter, 'MUC Exception')@='Slave' );
+CellIncrementN( LocalAmount,vCube,vAccount,vCostcenter,'LOC-'|vTransCurrency,vMonth,pVersion,'Transactions');
+asciioutput(vFile,Numbertostring(vRowCount),  'Slave cctr', vAccount, vCostCenter, vMonth,  vTransCurrency, vTransCurrencyGL,numbertostring(LocalAmount), '0'   );
+
+elseif( attrs('CCR Account All', vCCRAccount,'Intercompany')@='J' & CellGetS('BalanceSheet Settings', vAccount, vCostCenter, 'MUC Exception')@='Master' );
+vCounterpart=CellGetS('BalanceSheet Settings', vAccount, vCostCenter, 'Counterpart');
+vCounterpartAccount=CellGetS('BalanceSheet Settings', vAccount, vCostCenter, 'MUC Counterpart Account');
+CellIncrementN( LocalAmount,vCube,vAccount,vCostcenter,'LOC-'|vTransCurrency,vMonth,pVersion,'Transactions');
+CellIncrementN( TransAmount,vCube,vAccount,vCostcenter,vTransCurrency,vMonth,pVersion,'Transactions');
+CellIncrementN( -TransAmount,vCube, vCounterpartAccount, vCounterpart,vTransCurrency,vMonth,pVersion,'Transactions');
+
+asciioutput(vFile,Numbertostring(vRowCount),  'Master', vAccount, vCostCenter, vMonth,  vTransCurrency, vTransCurrencyGL,numbertostring(LocalAmount), numbertostring(TransAmount)   );
+asciioutput(vFile,Numbertostring(vRowCount),  'Master->Slave', vCounterpartAccount, vCounterpart, vMonth,  vTransCurrency, vTransCurrencyGL,'0',numbertostring(TransAmount) );
+
+
+elseif(LocalAmount=0 & TransAmount=0);
+
+else;
+ItemReject('Not classified');
+endif;
+
+
+
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Process Statistics
+#
+#
+vDivision='Common';
+vClient=if( DIMIX('}Clients',TM1User() )<>0, attrs('}Clients',TM1User(), '}TM1_DefaultDisplayValue'), TM1User);
+
+CellPutS(vClient ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth ,'Who');
+CellPutS(TIMST(NOW(), '\Y-\m-\d \h:\i') ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'When');
+CellPutS(getProcessErrorFilename ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Error');
+CellIncrementN(1 ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Runs #');
+CellIncrementN(vRecords ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Records #');
+
+
+
+SaveDataAll;
+#endregion

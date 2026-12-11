@@ -1,0 +1,27 @@
+{
+	"@type":"Process",
+	"Name":"Cube.PnL Sales-Wrapper",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Cube.PnL Sales-Wrapper.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f_ParameterConstraints=e30=\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pVersion",
+			"Prompt":"Version?",
+			"Value":"F4 2026",
+			"Type":"String"
+		},
+		{
+			"Name":"pVersionCurr",
+			"Prompt":"Version Fx-rate?",
+			"Value":"BU FY26",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

@@ -1,0 +1,39 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+SubsetDeleteAllElements('Account','Blocked');
+
+
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+DIMENSIONELEMENTINSERT('Account','',Account,'n');
+DIMENSIONELEMENTINSERT('Account','','Total Account','c');
+DIMENSIONELEMENTCOMPONENTADD('Account','Total Account',Account,1.000000);
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+ATTRPUTS(AccountDescription,'Account',Account,'Account Description');
+
+if(Blocked=1);
+SubsetElementInsert('Account','Blocked',Account,0);
+endif;
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+SubsetAliasSet('Account', 'Description', 'Account Description' );
+SubsetAliasSet('Account', 'Blocked', 'Account Description' );
+#endregion

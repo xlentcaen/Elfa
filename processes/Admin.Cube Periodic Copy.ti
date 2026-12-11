@@ -1,0 +1,77 @@
+#region Prolog
+vFile='C:\Users\secaen\Desktop\'|GetProcessName|'.txt';
+vCube=pCube;
+vSubset='z'|GetProcessName()|pCube|pVersion|pVersionTrg|pPeriod;
+vSubsetTrg='zTrg'|GetProcessName()|pCube|pVersion|pVersionTrg|pPeriod;
+vView=vSubset;
+vViewTrg=vSubsetTrg;
+
+SubsetCreate('Version', vSubset,1);
+SubsetElementInsert('Version', vSubset, pVersion, 1);
+
+SubsetCreate('Month', vSubset,1);
+SubsetElementInsert('Month', vSubset, pPeriod, 1);
+
+ViewCreate(vCube,vView,1);
+ViewSubsetAssign(vCube, vView,'Version',vSubset);
+ViewSubsetAssign(vCube, vView,'Month',vSubset);
+
+
+SubsetCreate('Version', vSubsetTrg,1);
+SubsetElementInsert('Version', vSubsetTrg, pVersionTrg, 1);
+
+SubsetCreate('Month', vSubsetTrg,1);
+SubsetElementInsert('Month', vSubsetTrg, pPeriodTrg, 1);
+
+ViewCreate(vCube,vViewTrg,1);
+ViewSubsetAssign(vCube, vViewTrg,'Version',vSubsetTrg);
+ViewSubsetAssign(vCube, vViewTrg,'Month',vSubsetTrg);
+
+ViewZeroOut(vCube,vViewTrg);
+
+DatasourceNameForServer=vCube;
+DatasourceNameForClient=vCube;
+DatasourceCubeview=vView;
+#endregion
+#region Data
+
+if(vCube@='HR BC Summary' );
+    if( CellIsUpdateable( vCube, V1, pVersionTrg, pPeriodTrg, V4)=1 );
+        CellPutN(StringToNumber(V5), vCube, V1, pVersionTrg, pPeriodTrg, V4);
+    endif;
+elseif(vCube@='HR WC Summary' );
+    if( CellIsUpdateable( vCube, V1, V2,pVersionTrg, pPeriodTrg, V5)=1 );
+        CellPutN(StringToNumber(V6), vCube, V1, V2,pVersionTrg, pPeriodTrg, V5);
+    endif;
+elseif(vCube@='HR Summary' );
+    if( CellIsUpdateable( vCube, V1, V2,pVersionTrg, pPeriodTrg, V5)=1 );
+        CellPutN(StringToNumber(V6), vCube, V1, V2,pVersionTrg, pPeriodTrg, V5);
+    endif;
+elseif(vCube@='HR BCI Summary');
+    CellPutN(StringToNumber(V6), vCube, V1, V2, pVersionTrg, pPeriodTrg, V5);
+elseif(vCube@='PnL Adjustment');
+    CellPutN(StringToNumber(V5), vCube, V1, V2, pPeriodTrg, pVersionTrg);
+
+
+elseif(vCube@='PnL Costs Details');
+    if( CellIsUpdateable( vCube, V1, V2, V3, V4, pPeriodTrg, pVersionTrg)=1 );
+        CellPutN(StringToNumber(V7), vCube, V1, V2, V3, V4, pPeriodTrg, pVersionTrg);
+    endif;
+elseif(vCube@='PnL Costs');
+    if( CellIsUpdateable(vCube, V1, V2, pPeriodTrg, pVersionTrg)=1 );
+        CellPutN(StringToNumber(V5), vCube, V1, V2, pPeriodTrg, pVersionTrg);
+    endif;
+elseif(vCube@='Sales Planning');
+    if( CellIsUpdateable(vCube, V1, V2, V3, V4,V5, pPeriodTrg, pVersionTrg,V8) =1);
+        CellPutN(StringToNumber(V9), vCube, V1, V2, V3, V4,V5, pPeriodTrg, pVersionTrg,V8);
+    endif;
+
+else;
+    ProcessError();
+
+endif;
+
+
+
+
+#endregion

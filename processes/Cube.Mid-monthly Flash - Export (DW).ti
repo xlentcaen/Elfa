@@ -1,0 +1,50 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vSubset='z'|getProcessname();
+vView=vSubset;
+vCube='Mid-monthly flash';
+
+SubsetCreate('Calendar',vSubset,1);
+SubsetElementInsert('Calendar',vSubset,pMonth,1);
+
+ViewCreate(vCube,vView,1);
+ViewSubsetAssign(vCube,vView, 'Calendar', vSubset);
+
+DatasourceNameForServer=vCube;
+DatasourceNameForClient=vCube;
+DatasourceCubeview=vView;
+
+ODBCSource = 'ELFA DW';
+ODBCOpen (ODBCSource,'ccbpwservice', 'KBR3lUjXLvG8TUTflFjt' ) ;
+
+ODBCOutput ( ODBCSource, expand('delete from ELFA.stg.PA_Flash where  Period=''%pMonth%'' ') ) ;
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vValueStr=Value;
+
+ODBCOutput (ODBCSource , Expand ( ' INSERT INTO ELFA.stg.PA_Flash (Market, Period, Measure, Value)
+
+ ' | ' VALUES  (''%Market%'' , ''%Calendar%'' , ''%Measure%'' , %vValueStr%)'));
+
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+ODBCClose(ODBCSource);
+#endregion

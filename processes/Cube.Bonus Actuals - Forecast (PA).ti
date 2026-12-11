@@ -1,0 +1,51 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+vSubset='zProcessBonus3700';
+vView=vSubset;
+vCube='Bonus';
+
+SubsetCreate('Version',vSubset,1);
+SubsetElementInsert('Version',vSubset,pVersion,1);
+
+SubsetCreate('Bonus',vSubset,1);
+SubsetElementInsert('Bonus',vSubset,'Bonus%',1);
+
+ViewCreate(vCube,vView,1);
+ViewSubsetAssign(vCube,vView, 'Version', vSubset);
+ViewSubsetAssign(vCube,vView, 'Bonus', vSubset);
+
+
+DatasourceNameForServer=vCube;
+DatasourceNameForClient=vCube;
+DatasourceCubeview=vView;
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vMonth=pMonth;
+
+while(vMonth@<>'');
+CellPutN(BonusValue, 'Bonus Actuals', KeyAccount,vMonth,'Bonus% FC');
+vMonth=if(
+attrs('Calendar',vMonth,'Month')@='12', '', attrs('Calendar',vMonth,'NextPeriod') );
+
+
+
+end;
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

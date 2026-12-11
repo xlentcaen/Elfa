@@ -1,0 +1,21 @@
+{
+	"@type":"Process",
+	"Name":"Admin.Subset-vs",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Admin.Subset-vs.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pElement",
+			"Prompt":"Element?",
+			"Value":"vs R12",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

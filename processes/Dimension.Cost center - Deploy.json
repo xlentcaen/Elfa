@@ -1,0 +1,64 @@
+{
+	"@type":"Process",
+	"Name":"Dimension.Cost center - Deploy",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Dimension.Cost center - Deploy.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"ODBC",
+		"dataSourceNameForClient":"Elfa DW",
+		"dataSourceNameForServer":"Elfa DW",
+		"password":"s`lvxJdoZM=gQqC>w9;as\\?hW5>`O\\_pfuE<xqKR=bWahXDZD1o5l^PG[9j4d9=b9JW@s<;MVd[cJW;T7ffTXisO@]4Ylkqk4P6kS[f<_<ETe?Ex;JncK<gkoXzEvbUGae9@M]wcyoWhpeyJIxk[LvlsSu4a?[7VyfiU7KG9cGgkgaZ:xeT3BP[Uaz^kJA54g^Ijly9V",
+		"query":"select top 1 c.Company\r\n,c.[Key account] KAM\r\n,c.[Key account code name] KAMDesc\r\n,c.[Key account name] KAMName\r\nfrom ELFA.[bus].[Dim_Customer] c\r\nwhere\r\nc.[Key account]='?vKeyAccountGlobal?'",
+		"userName":"",
+		"usesUnicode":true
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pCCTR",
+			"Prompt":"Div-CCTR?",
+			"Value":"010-1234",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"Company",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"KAM",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"KAMDesc",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"KAMName",
+			"Type":"String",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

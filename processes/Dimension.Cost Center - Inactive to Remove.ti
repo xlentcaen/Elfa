@@ -1,0 +1,79 @@
+#region Prolog
+vDim='Cost Center';
+vDimCAP='CAP Cost Center';
+vDimHR='HR Cost Center';
+vSubset=GetProcessName();
+vFile='c:\Users\secaen\Desktop\'|GetProcessName()|'.csv';
+
+SubsetCreatebyMDX(vSubset, '{TM1FILTERBYLEVEL( {TM1SUBSETALL( [Cost Center] )}, 0)} ' ,1 );
+#SubsetCreate( vDim, vSubset, 1 );
+#SubsetElementInsert( vDim, vSubset, '050-3761', 0 );
+
+DatasourceNameForServer=vDim;
+DatasourceDimensionSubset=vSubset;
+#endregion
+#region Metadata
+ iAmount=0;
+ iAmountBS=0;
+ iAmountCAP=0;
+ iAmountHR=0;
+
+vStatus=attrs(vDim, CC,'Status');
+vCompany=attrs(vDim, CC,'Division Code');
+vRemoveCompany='Remove'|vCompany;
+
+i=1;
+while(i<=DIMSIZ( 'Version') );
+    iVersion=DIMNM( 'Version', i );
+    if( DTYPE('Version', iVersion)@='N');
+        iAmount=iAmount+abs(CellGetN( 'PnL', CC, 'Total Account', 'LOC', 'Total Year','All Sources', iVersion ) );
+        iAmountBS=iAmountBS+abs(CellGetN( 'BalanceSheet Base', 'Total BS Account',CC, 'Local currency','Mar',iVersion,'Closing Balance') );
+  
+        iAmountHR=iAmountHR+abs(CellGetN( 'PnL', CC, 'Total Account', 'LOC', 'Total Year','HR', iVersion ) );
+        iAmountCAP=iAmountCAP+abs(CellGetN( 'PnL', CC, 'Total Account', 'LOC', 'Total Year','Capex', iVersion ) );
+    endif;
+    i=i+1;    
+end;
+
+while( ELPARN(vDim, CC)>0 );
+    DimensionElementComponentDelete( vDim, ELPAR(vDim,CC,1), CC );
+end;
+
+if( (iAmount=0 & iAmountBS=0) & vStatus@='');
+    DimensionElementComponentAdd( vDim, 'Remove', CC, 1 );
+else;
+    DimensionElementComponentAdd( vDim, vCompany, CC, 1 );
+endif;
+
+
+# CAP Cost Center
+if( dimix(vDimCAP, CC)<>0 );
+    while( ELPARN(vDimCAP, CC)>0 );
+        DimensionElementComponentDelete( vDimCAP, ELPAR(vDimCAP,CC,1), CC );
+    end;
+    
+    if(iAmountCAP=0 & vStatus@='');
+        DimensionElementComponentAdd( vDimCAP, 'Remove', CC, 1 );
+    else;
+        DimensionElementComponentAdd( vDimCAP, vCompany, CC, 1 );
+    endif;
+    
+endif;
+
+# HR Cost Center
+if( dimix(vDimHR, CC)<>0 );
+    while( ELPARN(vDimHR, CC)>0 );
+        DimensionElementComponentDelete( vDimHR, ELPAR(vDimHR,CC,1), CC );
+    end;
+    
+    if(iAmountHR=0 & vStatus@='');
+        DimensionElementComponentAdd( vDimHR, 'Remove', CC, 1 );
+    else;
+        DimensionElementComponentAdd( vDimHR, vCompany, CC, 1 );
+    endif;
+    
+endif;
+
+
+
+#endregion

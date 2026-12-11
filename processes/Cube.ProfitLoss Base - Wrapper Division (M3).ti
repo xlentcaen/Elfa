@@ -1,0 +1,33 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+pProcess='Cube.ProfitLoss Base (M3)';
+
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '001');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '010');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '020');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '030');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '040');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '050');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '065');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '070');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '080');
+ExecuteProcess(pProcess, 'pVersion', pVersion, 'pMonth', pMonth, 'pDivision', '090');
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
