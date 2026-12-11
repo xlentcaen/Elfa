@@ -1,0 +1,60 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+pCube='CAP Asset Type Summary';
+pView='z'|GetProcessName();
+pSubset=pView;
+
+#pFromMonth=attrs('Version', pVersion,'VersionYear')|'01';
+#pToMonth=attrs('Version', pVersion,'VersionYear')|'12';
+pFromMonth='202610';
+pToMonth='202709';
+
+SubsetCreate('Version',pSubset,1);
+SubsetElementInsert('Version',pSubset,pVersion,1);
+
+ViewCreate(pCube,pView,1);
+ViewSubsetAssign(pCube,pView, 'Version', pSubset);
+ViewZeroOut(pCube,pView);
+
+vFirstRow=1;
+
+DataSourceASCIIDelimiter=';';
+
+pFile=CellGetS('System Variables','Export Folder' ,'SVALUE')|GetProcessName()|' '|pVersion|'.csv';
+
+ASCIIOUTPUT(pFile,'Empty' );
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vPeriod2=subst(vPeriod,5,2);
+
+vPeriod3=attrs('Month', vPeriod2, 'Cube Copy');
+
+CellIncrementN(vAmount, 'CAP Asset Type Summary', vCostCenter,'1', pVersion, vPeriod3,'Depr Existing',vAssetType);
+
+
+if(vFirstRow=1);
+ASCIIOUTPUT(pFile,'CostCenter','PeriodNo','AssetType', 'AssetID','AmountLOC' );
+vFirstRow=0;
+endif;
+
+ASCIIOUTPUT(pFile,vCostCenter,vPeriod3,vAssetType, vAssetID, numberToString(vAmount) );
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+SaveDataAll;
+#endregion

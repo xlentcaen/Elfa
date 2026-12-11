@@ -1,0 +1,74 @@
+#region Prolog
+vFile='C:\Users\secaen\Desktop\'|GetProcessName|'.txt';
+vCube=pCube;
+vSubset='z'|GetProcessName()|pCube|pVersion;
+vSubsetTrg='z'|GetProcessName()|pCube|pVersionTrg;
+vView=vSubset;
+vViewTrg=vSubsetTrg;
+
+SubsetCreate('Version', vSubset,1);
+SubsetElementInsert('Version', vSubset, pVersion, 1);
+
+SubsetCreate('Version', vSubsetTrg,1);
+SubsetElementInsert('Version', vSubsetTrg, pVersionTrg, 1);
+
+ViewCreate(vCube,vView,1);
+ViewSubsetAssign(vCube, vView,'Version',vSubset);
+
+ViewCreate(vCube,vViewTrg,1);
+ViewSubsetAssign(vCube, vViewTrg,'Version',vSubsetTrg);
+ViewZeroOut(vCube,vViewTrg);
+
+DatasourceNameForServer=vCube;
+DatasourceNameForClient=vCube;
+DatasourceCubeview=vView;
+#endregion
+#region Data
+
+
+if(vCube@='HR BC General' & VALUE_IS_STRING=0);
+    CellPutN(StringToNumber(V4), vCube, V1, pVersionTrg,V3);
+    
+elseif(vCube@='HR BC General' & VALUE_IS_STRING=1);
+    CellPutS( V4, vCube, V1, pVersionTrg,V3);   
+    
+elseif(vCube@='HR BCI Details' & VALUE_IS_STRING=0);
+    CellPutN(StringToNumber(V5), vCube, V1,V2, pVersionTrg,V4);
+    
+elseif(vCube@='HR BCI Details' & VALUE_IS_STRING=1);
+    CellPutS(V5, vCube, V1,V2, pVersionTrg,V4);
+    
+elseif(vCube@='HR WC Details' & VALUE_IS_STRING=0 );
+    CellPutN(StringToNumber(V5), vCube, V1,V2, pVersionTrg,V4);
+    
+elseif(vCube@='HR WC Details' & VALUE_IS_STRING=1 );
+    CellPutS(V5, vCube, V1,V2, pVersionTrg,V4);
+    
+elseif(vCube@='HR WC General' & VALUE_IS_STRING=0);
+    CellPutN(StringToNumber(V4), vCube, V1,pVersionTrg,V3);
+    
+elseif(vCube@='HR WC General' & VALUE_IS_STRING=1);
+    CellPutS( V4, vCube, V1,pVersionTrg,V3);
+
+elseif(vCube@='Sales Purchase Cost' & VALUE_IS_STRING=0);
+    CellPutN(StringToNumber(V5), vCube, V1,V2, pVersionTrg,V4);
+elseif(vCube@='Bonus' & VALUE_IS_STRING=0);
+    CellPutN(StringToNumber(V4), vCube, V1,pVersionTrg,V3);
+elseif(vCube@='Exchange Rate' & VALUE_IS_STRING=0);
+    CellPutN(StringToNumber(V4), vCube, V1,V2, pVersionTrg);
+elseif(vCube@='PnL Freights & Charges OP' & VALUE_IS_STRING=0);
+    if (CellIsUpdateable( vCube, V1, pVersionTrg, V3 )=1);
+        CellPutN(StringToNumber(V4), vCube, V1, pVersionTrg, V3);
+    endif;
+
+
+else;
+    ProcessError();
+
+
+endif;
+
+
+
+
+#endregion

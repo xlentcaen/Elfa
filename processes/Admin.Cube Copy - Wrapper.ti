@@ -1,0 +1,41 @@
+#region Prolog
+vSubset='z'|GetProcessName();
+
+SubsetCreate( 'Month', vSubset, 1 );
+SubsetElementInsert('Month', vSubset, '07', 1);
+SubsetElementInsert('Month', vSubset, '08', 1);
+SubsetElementInsert('Month', vSubset, '09', 1);
+
+i=1;
+while(i<=SubsetGetSize( 'Month', vSubset ) );
+    iMonth=SubsetGetElementName( 'Month', vSubset, i );
+    iMonthTrg=attrs('Month', iMonth, 'Cube Copy');
+    #ExecuteProcess( 'Admin.Cube Periodic Copy','pCube', 'HR BC Summary','pVersion', pVersion,	'pVersionTrg', pVersionTrg,'pPeriod', iMonth,'pPeriodTrg',iMonthTrg );
+    #ExecuteProcess( 'Admin.Cube Periodic Copy','pCube', 'HR WC Summary','pVersion', pVersion,	'pVersionTrg', pVersionTrg,'pPeriod', iMonth,'pPeriodTrg',iMonthTrg );
+    ExecuteProcess( 'Admin.Cube Periodic Copy','pCube', 'HR Summary','pVersion', pVersion,	'pVersionTrg', pVersionTrg,'pPeriod', iMonth,'pPeriodTrg',iMonthTrg );
+    #ExecuteProcess( 'Admin.Cube Periodic Copy','pCube', 'HR BCI Summary','pVersion', pVersion,	'pVersionTrg', pVersionTrg,'pPeriod', iMonth,'pPeriodTrg',iMonthTrg );
+    
+    ExecuteProcess( 'Admin.Cube Periodic Copy','pCube', 'PnL Adjustment','pVersion', pVersion,	'pVersionTrg', pVersionTrg,'pPeriod', iMonth,'pPeriodTrg',iMonthTrg );
+
+    ExecuteProcess( 'Admin.Cube Periodic Copy','pCube', 'PnL Costs Details','pVersion', pVersion,	'pVersionTrg', pVersionTrg,'pPeriod', iMonth,'pPeriodTrg',iMonthTrg );    
+    ExecuteProcess( 'Admin.Cube Periodic Copy','pCube', 'PnL Costs','pVersion', pVersion,	'pVersionTrg', pVersionTrg,'pPeriod', iMonth,'pPeriodTrg',iMonthTrg );
+    ExecuteProcess( 'Admin.Cube Periodic Copy','pCube', 'Sales Planning','pVersion', pVersion,	'pVersionTrg', pVersionTrg,'pPeriod', iMonth,'pPeriodTrg',iMonthTrg );
+    
+    i=i+1;
+end;
+
+
+ExecuteProcess( 'Admin.Cube Copy','pCube', 'HR BC General','pVersion', pVersion,	'pVersionTrg', pVersionTrg );
+ExecuteProcess( 'Admin.Cube Copy','pCube', 'HR BCI Details','pVersion', pVersion,	'pVersionTrg', pVersionTrg );
+ExecuteProcess( 'Admin.Cube Copy','pCube', 'HR WC Details','pVersion', pVersion,	'pVersionTrg', pVersionTrg );
+ExecuteProcess( 'Admin.Cube Copy','pCube', 'HR WC General','pVersion', pVersion,	'pVersionTrg', pVersionTrg );
+
+ExecuteProcess( 'Admin.Cube Copy','pCube', 'Exchange Rate','pVersion', pVersion,	'pVersionTrg', pVersionTrg );
+ExecuteProcess( 'Admin.Cube Copy','pCube', 'Sales Purchase Cost','pVersion', pVersion,	'pVersionTrg', pVersionTrg );
+#ExecuteProcess( 'Admin.Cube Copy','pCube', 'Bonus','pVersion', pVersion,	'pVersionTrg', pVersionTrg );
+
+
+#endregion
+#region Data
+
+#endregion

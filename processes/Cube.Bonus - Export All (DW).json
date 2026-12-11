@@ -1,0 +1,54 @@
+{
+	"@type":"Process",
+	"Name":"Cube.Bonus - Export All (DW)",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Cube.Bonus - Export All (DW).ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=33\fColType=827\f",
+		"VarName=vCompany\fVarType=32\fColType=827\fVarFormula=vCompany=NumberToString(1);:\fVarFormulaDestination=BOTH\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1CubeView",
+		"dataSourceNameForClient":"Bonus Actuals",
+		"dataSourceNameForServer":"Bonus Actuals",
+		"view":"zExport"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"vKeyAccount",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"vCalendar",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"vMeasure",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"vValue",
+			"Type":"Numeric",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

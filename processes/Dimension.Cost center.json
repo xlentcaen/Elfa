@@ -1,0 +1,70 @@
+{
+	"@type":"Process",
+	"Name":"Dimension.Cost center",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Dimension.Cost center.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"ODBC",
+		"dataSourceNameForClient":"Elfa DW",
+		"dataSourceNameForServer":"Elfa DW",
+		"password":"ov8@f;=37QEquWLa:moaD6b4j:1oSN0J[o8h4I=`wjVhs42KHAqml0::iy^]gBbSSU:Hs9;tWBy4xpdX?JIJI=T0oVZE;_]jWVozha5PEf[_A>CEgWnfpZ]CtcO1NWz:1gnkmff6qa7Tp6_c2cUy:PH`axT5siot9NMZx1zQn`LL3XM_fPOkkE[IyXKv7ZDY]2dX5?Rn",
+		"query":"select  \r\na.[Accounting identity] GlobalCCTR\r\n,a.Division\r\n,a.Division +' - '+ rtrim(a.[Accounting identity]) CCTR\r\n,a.Division +' - '+ rtrim(a.[Accounting identity])+' - '+a.Description CCTRDescription\r\nfrom ELFA.bus.Dim_Accounting_dimension_2 a\r\nwhere \r\na.Division='?pDivision?'\r\nand a.[Accounting identity]='?vCCTRFilter?'",
+		"userName":"",
+		"usesUnicode":true
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pDivision",
+			"Prompt":"Division?",
+			"Value":"090",
+			"Type":"String"
+		},
+		{
+			"Name":"pCCTR",
+			"Prompt":"CCTR?",
+			"Value":"37130",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"GlobalCCTR",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Division",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"CCTR",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"CCTRDescription",
+			"Type":"String",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

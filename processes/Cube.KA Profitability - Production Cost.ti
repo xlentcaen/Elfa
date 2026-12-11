@@ -1,0 +1,70 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+if(ATTRn('Version',pVersion,'Actual Flag')=1 );
+else;
+ProcessQuit();
+
+endif;
+
+vCube='KA Profitability';
+vSubset='z'|getProcessName()|pVersion;
+vView=vSubset;
+vRecords=0;
+
+vFY=attrs('Version', pVersion,'Version Year');
+
+SubsetCreate('Version',vSubset,1);
+SubsetElementInsert('Version',vSubset,pVersion,1);
+
+SubsetCreate('Input',vSubset,1);
+SubsetElementInsert('Input',vSubset,'Sales Statistics',1);
+
+ViewCreate(vCube,vView,1);
+
+ViewSubsetAssign(vCube,vView, 'Version', vSubset);
+
+ViewSubsetAssign(vCube,vView, 'Input', vSubset);
+
+ViewZeroOut(vCube,vView);
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vRecords=vRecords+1;
+
+if( Dimix('Key Account', KeyAccount)=0);
+itemskip;
+endif;
+
+vCurrency='LOC';
+vCCTR=attrs('Key Account', KeyAccount, 'CostCenter');
+
+CellIncrementN(ProductionCost,vCube,vCCTR,'Production Cost',pVersion,Months,vCurrency,'Sales Statistics');
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Process Statistics
+vClient=if( DIMIX('}Clients',TM1User() )<>0, attrs('}Clients',TM1User(), '}TM1_DefaultDisplayValue'), TM1User);
+
+vDivision='Common';
+#CellPutS(vClient ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth ,'Who');
+#CellPutS(TIMST(NOW(), '\Y-\m-\d \h:\i') ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'When');
+#CellPutS(getProcessErrorFilename ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Error');
+#CellIncrementN(1 ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Runs #');
+#CellIncrementN(vRecords ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Records #');
+
+#endregion

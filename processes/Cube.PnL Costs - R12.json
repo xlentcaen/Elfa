@@ -1,0 +1,72 @@
+{
+	"@type":"Process",
+	"Name":"Cube.PnL Costs - R12",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Cube.PnL Costs - R12.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=33\fColType=827\f",
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"ODBC",
+		"dataSourceNameForClient":"Elfa DW",
+		"dataSourceNameForServer":"Elfa DW",
+		"password":"kbpEKKPc0<VaP:Q2RhB2qBX;FhmyuwpiIXafAN6U6P\\Nr_7n3M2yO;2S]Rfd>Kui]YksEv\\?s:loNYZCK2EOZur\\ZK=7Z7`Wa[@2mg?JGpyvw9ziQCOuH^IuwZQUBwtYKCe`DqsrbG@cFAKie@SAfb[H2;y<bi7xr@IdtQDo4RB8whH1zT6MfI5VA1t?cP?z9V]hDD8v",
+		"query":"select\r\nc.Period\r\n,gl.Division +' - '+gl.[Accounting dimension 2] Costcenter\r\n,gl.[Accounting dimension 1] Account\r\n,sum(gl.[Recorded amount]) Amount\r\n,gl.Division\r\nfrom ELFA.[bus].[Fact_General_ledger] gl\r\ninner join ELFA.bus.Dim_Calendar c on gl.Calendar_key=c.Calendar_key\r\ninner join ELFA.bus.Dim_Accounting_dimension_1 a on gl.Accounting_dimension_1_key=a.Accounting_dimension_1_key\r\nwhere \r\na.[Profit or loss account]=1 and gl.[Accounting dimension 1] <>'8999' and c.Period between '?vPeriodFrom?' and '?vPeriodTo?'\r\ngroup by\r\nc.Period, gl.Division, gl.[Accounting dimension 1], gl.[Accounting dimension 2], gl.Division",
+		"userName":"",
+		"usesUnicode":true
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pMonth",
+			"Prompt":"Cal Month",
+			"Value":"202404",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"Mnt",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"CostCenter",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Account",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Amount",
+			"Type":"Numeric",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Division",
+			"Type":"String",
+			"Position":5,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

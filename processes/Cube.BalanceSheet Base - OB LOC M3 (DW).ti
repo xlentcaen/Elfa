@@ -1,0 +1,111 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vCube='BalanceSheet Base';
+vView='z'|getPRocessName();
+vSubset='zProcess';
+vPeriod='01';
+vMeasure='OB LOC M3';
+
+vRecords=0;
+
+SubsetCreate('Version',vSubset,1);
+SubsetElementInsert('Version',vSubset,pVersion,1);
+
+SubsetCreate('Month',vSubset,1);
+SubsetElementInsert('Month',vSubset,vPeriod,1);
+
+SubsetCreate('Amount',vSubset,1);
+SubsetElementInsert('Amount',vSubset,'Opening Balance',1);
+
+SubsetCreate('Transaction currency',vSubset,1);
+SubsetElementInsert('Transaction currency',vSubset,vMeasure,1);
+
+ViewCreate(vCube,vView,1);
+
+ViewSubsetAssign(vCube,vView, 'Version', vSubset);
+ViewSubsetAssign(vCube,vView, 'Month', vSubset);
+ViewSubsetAssign(vCube,vView, 'Amount', vSubset);
+ViewSubsetAssign(vCube,vView, 'Transaction currency', vSubset);
+
+ViewZeroOut(vCube,vView);
+
+DatasourceASCIIDelimiter=';';
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+vYear=pYear;
+vDim1=Dim2;
+vDim2=Dim1;
+vDivision=Division;
+vMonth=vPeriod;
+vCounterpart='';
+
+vRecords=vRecords+1;
+
+if( DIMIX('Counterpart', vDim2)<>0 );
+vCostcenter=vDivision|' - '|vDim2;
+vCounterpart=vDim2;
+
+elseif( DIMIX('Cost center', vDivision|' - '|vDim2)<>0 );
+if( CellGetS('BalanceSheet Mapping Yearly', vDim1, vDivision|' - '|vDim2, vYear,'Business Unit Mapping' )@<>'' ); vCostcenter=vDivision|' - '|vDim2; else; vCostcenter=vDivision|' - undef'; endif;
+else;
+vCostcenter=vDivision|' - undef';
+endif;
+
+vAccount=vDim1;
+
+vCCRAccount=CellGetS('BalanceSheet Mapping Yearly', vAccount, vCostcenter, vYear,'CCR Account ID' );
+if( DIMIX('Account BS Non-Trans-Currency',vAccount)<>0 );
+vCurrency='';
+CellIncrementN(OB,vCube,vAccount,vCostcenter,vMeasure,vPeriod,pVersion,'Opening Balance');
+
+elseif( attrs('CCR Account All', vCCRAccount,'Intercompany')@='J' & vCounterpart@<>'');
+vCurrency=CellGetS('BalanceSheet Transaction Currency', vDivision,vCounterpart,'SVALUE');
+CellIncrementN(OB,vCube,vAccount,vCostcenter,vMeasure,vPeriod,pVersion,'Opening Balance');
+
+else;
+vCurrency='';
+CellIncrementN(OB,vCube,vAccount,vCostcenter,vMeasure,vPeriod,pVersion,'Opening Balance');
+endif;
+
+
+
+
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Process Statistics
+#
+#
+vDivision='Common';
+vClient=if( DIMIX('}Clients',TM1User() )<>0, attrs('}Clients',TM1User(), '}TM1_DefaultDisplayValue'), TM1User);
+vMonth=vPeriod;
+
+
+CellPutS(vClient ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth ,'Who');
+CellPutS(TIMST(NOW(), '\Y-\m-\d \h:\i') ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'When');
+CellPutS(getProcessErrorFilename ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Error');
+CellIncrementN(1 ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Runs #');
+CellIncrementN(vRecords ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Records #');
+
+
+SaveDataAll;
+#endregion

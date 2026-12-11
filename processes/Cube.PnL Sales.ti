@@ -1,0 +1,142 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+pCubeSA='PnL Sales SA';
+pCubeSU='PnL Sales SU';
+pCubeSales='Sales Planning';
+
+pSubset='zProcess3500-'|pType|pDivision;
+pView=pSubset;
+SubsetCreate('Version', pSubset,1);
+SubsetElementInsert('Version', pSubset, pVersion, 1);
+
+SubsetCreate('Period', pSubset,1);
+SubsetElementInsert('Period', pSubset, 'Monthly', 1);
+
+
+if(pType@='SA');
+SubsetCreatebyMDX(pSubset, '{TM1FILTERBYLEVEL(TM1DRILLDOWNMEMBER( {[Cost center].['|pDivision|']}, ALL, RECURSIVE ),0)} ' ,1 );
+SubsetCreatebyMDX(pSubset, '{TM1FILTERBYLEVEL(TM1DRILLDOWNMEMBER( {[Key Account].['|pDivision|']}, ALL, RECURSIVE ),0)} ' ,1 );
+ViewCreate(pCubeSA,pView,1);
+ViewSubsetAssign(pCubeSA,pView,'Version', pSubset);
+ViewSubsetAssign(pCubeSA,pView,'Cost Center', pSubset);
+ViewZeroOut(pCubeSA,pView);
+
+elseif(pType@='SU');
+SubsetCreatebyMDX(pSubset, '{TM1FILTERBYLEVEL(TM1DRILLDOWNMEMBER( {[Cost center].[Total Cost Center]}, ALL, RECURSIVE ),0)} ' ,1 );
+SubsetCreatebyMDX(pSubset, '{TM1FILTERBYLEVEL(TM1DRILLDOWNMEMBER( {[Key Account].[Total Key Account]}, ALL, RECURSIVE ),0)} ' ,1 );
+
+ViewCreate(pCubeSU,pView,1);
+ViewSubsetAssign(pCubeSU,pView,'Version', pSubset);
+ViewSubsetAssign(pCubeSU,pView,'Cost Center', pSubset);
+ViewZeroOut(pCubeSU,pView);
+
+endif;
+
+ViewCreate(pCubeSales,pView,1);
+ViewSubsetAssign(pCubeSales,pView,'Key Account', pSubset);
+ViewSubsetAssign(pCubeSales,pView,'Version', pSubset);
+ViewSubsetAssign(pCubeSales,pView,'Period', pSubset);
+ViewSubsetAssign(pCubeSales,pView,'Currency', 'loc');
+ViewSubsetAssign(pCubeSales,pView,'Sales Measure', 'zExport');
+
+DataSourceCubeView=pView;
+
+DatasourceASCIIDelimiter=';';
+DatasourceASCIIDecimalSeparator='.';
+vTimeStamp=TIMST(NOW, '\Y\m\d \h\i');
+pFile=CellGetS('System Variables','Export Folder' ,'SVALUE')|getProcessName()|' '|pVersion|'-'|pDivision|'.csv';
+vFirstRow=1;
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+vCurrency='LOC';
+vAccount=attrs('Sales Measure',vSalesMeasure, 'AccountText');
+vDivision=attrs('Key Account', vKeyAccount, 'Division Code' );
+vCounterPart=attrs('Division', vDivision, 'Counterpart' );
+vCostCenter2=attrs('Market_Area', vMarketArea, 'CostCenter' );
+#vCostCenter=vDivision|' - '|vCostCenter2 ;
+vCostCenter=attrs('Key Account', vKeyAccount, 'CostCenter');
+
+#Exceptions
+# Australia/NZ
+if( DimensionElementPrincipalName( 'Key Account', vKeyAccount)@='030 - 50019' & vMarketArea@='Australia' );
+vCostCenter='030 - 3831';
+endif;
+
+if( DIMIX('Cost Center',vCostCenter)=0);
+vCostCenter=vDivision|' - '|'100';
+endif;
+
+if(vCostCenter2@='380' & vAccount@='3010');
+vAccount='3061';
+endif;
+
+if(vDivision@='030' & vAccount@='7011');
+vAccount='7012';
+endif;
+
+if(pType@='SA');
+CellIncrementN(-vValue, pCubeSA, vAccount, vCostCenter, vCurrency, vMonth, vVersion);
+endif;
+
+
+
+
+# Production Revenue for Supply Chain
+if(vSalesMeasure@='Purchase Cost');
+vAccountSC='3063';
+
+if(vProduct@='DOO');
+vDivisionSC='040';
+else;
+vDivisionSC='001';
+endif;
+
+
+if(vDivision@='030' & vCostCenter2@='380');
+vCostCenterSC=vDivisionSC|' - 3001' ;
+else;
+vCostCenterSC=vDivisionSC|' - '|vCounterpart;
+endif;
+
+
+vCurrencyRate=
+cellgetn('ExchangeRate',vMonth,attrs('Key Account', vKeyAccount, 'Currency' ),pVersionSUCurrency)\
+Cellgetn('ExchangeRate',vMonth,attrs('Cost Center', vCostCenterSC, 'Currency' ),pVersionSUCurrency);
+
+
+
+if(pType@='SU');
+
+if( CellIsUpdateable(pCubeSU, vAccountSC, vCostCenterSC, vCurrency, vMonth, vVersion)=1 );
+CellIncrementN(vValue*vCurrencyRate, pCubeSU, vAccountSC, vCostCenterSC, vCurrency, vMonth, vVersion);
+endif;
+
+endif;
+
+endif;
+
+
+#ASCIIOUTPUT(pFile,  pCubeSA, vAccount, vCostCenter, vMarketArea, vProduct, vCurrency, vMonth, vVersion,numbertostring(vValue) );
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+SaveDataAll;
+#endregion

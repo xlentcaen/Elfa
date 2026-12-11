@@ -1,0 +1,48 @@
+{
+	"@type":"Process",
+	"Name":"Dimension.BS Account",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Dimension.BS Account.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"ODBC",
+		"dataSourceNameForClient":"Elfa DW",
+		"dataSourceNameForServer":"Elfa DW",
+		"password":"k0ENf2kMkG?m]AfGH18MMM;ABeqG>2Z1?iAd:ucMoVkzut7c1?4TicSc03AFNotVhCXo:]n1sW<a5UV\\ig^Y7d94e0R8hS>mesHegmb]6MOp<`eySuco_um0O1Mefpl>jZ;>QKkvpPfQCSxz\\fsEzEM3bmavJbXmV\\U1WFaC^732G8]l_ixKPdZAz0WXF_ZO}1OJKlMA",
+		"query":"select \r\na.[Accounting identity] Account\r\n,rtrim(a.[Accounting identity])+' '+a.Description AccountDescription\r\n,a.[Account group] AccountGroup\r\nfrom ELFA.bus.Dim_Accounting_dimension_1 a\r\nwhere a.Division='   '\r\nand a.[Accounting identity] between '1000' and '2999'\r\nand LEN(a.[Accounting identity]) in (4,5)",
+		"userName":"",
+		"usesUnicode":true
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"Account",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"AccountDescription",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"AccountGroup",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

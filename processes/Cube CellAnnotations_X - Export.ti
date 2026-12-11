@@ -1,0 +1,45 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vCube='}CellAnnotations_PnL Costs';
+vTimeStamp=TIMST(NOW, '\Y\m\d \h\i');
+vFile=CellGetS('System Variables','Export Folder' ,'SVALUE')|'Annotations\'|getProcessName()|' '|pVersion|'.json';
+vRecords=0;
+
+vSubset='z'|GetProcessName()|pVersion;
+vView=vSubset;
+
+SubsetCreate('Version', vSubset,1);
+SubsetElementInsert('Version', vSubset, pVersion, 1);
+
+SubsetCreate('Input', vSubset,1);
+SubsetElementInsert('Input', vSubset, 'Final', 1);
+
+ViewCreate(vCube,vView,1);
+ViewSubsetAssign(vCube,vView,'Version', vSubset);
+
+DataSourceCubeView=vView;
+
+DatasourceASCIIDelimiter=';';
+DatasourceASCIIDecimalSeparator='.';
+DatasourceASCIIQuoteCharacter='';
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+ASCIIOUTPUT(vFile, Value);
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion

@@ -1,0 +1,71 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+pDimension1='CCR Account';
+iElementTotal=DIMSIZ(pDimension1);
+
+i=1;
+while(i<=iElementTotal );
+iElement=DIMnm(pDimension1, i);
+
+if(dtype(pDimension1, iElement)@='C');
+DIMENSIONELEMENTDELETE(pDimension1, iElement );
+else;
+i=i+1;
+endif;
+
+end;
+#######################
+
+pDimension2='CCR Account BS';
+jElementTotal=DIMSIZ(pDimension2);
+
+j=1;
+while(j<=jElementTotal );
+jElement=DIMnm(pDimension2, j);
+
+if(dtype(pDimension2, jElement)@='C');
+DIMENSIONELEMENTDELETE(pDimension2, jElement );
+else;
+j=j+1;
+endif;
+
+end;
+
+#######################
+
+
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension1, 'pElementParent', '', 'pElement', 'Form ISTO');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension1, 'pElementParent', '', 'pElement', 'Form ISLE');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension2, 'pElementParent', '', 'pElement', 'Form BS');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension2, 'pElementParent', '', 'pElement', 'Form A03T');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension1, 'pElementParent', '', 'pElement', 'Form PACE');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension1, 'pElementParent', '', 'pElement', 'Form PASU');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension1, 'pElementParent', '', 'pElement', 'Form PASA');
+
+
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension2, 'pElementParent', '', 'pElement', '2110IMP');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension2, 'pElementParent', '', 'pElement', '2081IMP');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension2, 'pElementParent', '', 'pElement', '2086IMP');
+ExecuteProcess('CCR.1040 CCR Account by Form','pDimensionRef', 'CCR Account All','pDimension', pDimension2, 'pElementParent', '', 'pElement', '2091IMP');
+#endregion

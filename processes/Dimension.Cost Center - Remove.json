@@ -1,0 +1,37 @@
+{
+	"@type":"Process",
+	"Name":"Dimension.Cost Center - Remove",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Dimension.Cost Center - Remove.ti",
+	"UIData":"_ParameterConstraints=e30=\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForClient":"Cost Center:Cost Center",
+		"dataSourceNameForServer":"Cost Center:Cost Center",
+		"subset":"All"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pDim",
+			"Prompt":"Dimension",
+			"Value":"Cost Center",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"CC",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

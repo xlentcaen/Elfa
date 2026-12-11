@@ -1,0 +1,29 @@
+{
+	"@type":"Process",
+	"Name":"Dimension.KeyAccount - Subset.KA_Remove",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Dimension.KeyAccount - Subset.KA_Remove.ti",
+	"UIData":"_ParameterConstraints=e30=\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1DimensionSubset",
+		"dataSourceNameForClient":"Key Account:Key Account",
+		"dataSourceNameForServer":"Key Account:Key Account",
+		"subset":"Approval"
+	},
+	"Parameters":[],
+	"Variables":
+	[
+		{
+			"Name":"KA",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

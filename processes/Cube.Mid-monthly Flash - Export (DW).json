@@ -1,0 +1,61 @@
+{
+	"@type":"Process",
+	"Name":"Cube.Mid-monthly Flash - Export (DW)",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Cube.Mid-monthly Flash - Export (DW).ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=33\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"TM1CubeView",
+		"dataSourceNameForClient":"Mid-monthly flash",
+		"dataSourceNameForServer":"Mid-monthly flash",
+		"view":"zTemp"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pMonth",
+			"Prompt":"Month?",
+			"Value":"2023-04",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"Market",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Calendar",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Measure",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Value",
+			"Type":"Numeric",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

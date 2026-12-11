@@ -1,0 +1,78 @@
+{
+	"@type":"Process",
+	"Name":"Cube.BalanceSheet Base - OB LOC M3 (DW)",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Cube.BalanceSheet Base - OB LOC M3 (DW).ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f_ParameterConstraints=e30=\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=33\fColType=827\f",
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"ODBC",
+		"dataSourceNameForClient":"Elfa DW",
+		"dataSourceNameForServer":"Elfa DW",
+		"password":"fVYJ\\2mpUS04X:MLC_FkvQzpX1JG9eK21KCc2er>OpX6y}GMYCLAlUsmJ512Lxr6jh5gj>pcAHGmB?26]iplru][qW]xs7FahI?jxDqtKv73u2gy3z25?chqri;fgozCqs>;QiulRHeRTQM:_]He]dAupaBv]abVf0SAo]JO<s?CEHSa[Lw8DXo9ttbR`\\jM}\\yFks?Z",
+		"query":"with cte1 as (select  \r\nf.Division\r\n,f.[Balance dimension 1] Dim1\r\n,f.[Balance dimension 2] Dim2\r\n,f.[Opening balance] OB\r\n,f.Year\r\nfrom\r\nELFA.[bus].[Fact_OpenBal] f\r\nwhere f.[Balance key]=2\r\nand f.Year='?pYear?'\r\nAND f.[Balance key]=2\r\nAND f.[Balance dimension 2] between '1000' and '2999')\r\nselect * from cte1",
+		"userName":"",
+		"usesUnicode":true
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pVersion",
+			"Prompt":"Version?",
+			"Value":"AC FY26",
+			"Type":"String"
+		},
+		{
+			"Name":"pYear",
+			"Prompt":"Year YYYY?",
+			"Value":"2026",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"Division",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Dim1",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Dim2",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"OB",
+			"Type":"Numeric",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Yr",
+			"Type":"String",
+			"Position":5,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

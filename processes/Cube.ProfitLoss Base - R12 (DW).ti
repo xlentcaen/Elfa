@@ -1,0 +1,121 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+pVersion='Acc R12';
+
+Dim3Total='Total Product Group';
+Dim4Total='Dim4 Total';
+Dim5Total='Dim5 Total';
+Dim6Total='Dim6 Total';
+Dim7Total='Dim7 Total';
+
+vCube='ProfitLoss Base';
+vSubset='z'|getProcessName()|pMonth|pVersion;
+vView=vSubset;
+
+vMonth=pMonth;
+vCalendar=attrs('Version',pVersion,'VersionYear')|DimensionElementPrincipalName('Month',pMonth);
+
+vCalendarFrom=attrs('Calendar', vCalendar, 'R12From');
+vCalendarTo=attrs('Calendar', vCalendar, 'R12To');
+
+vFile=GetProcessErrorFileDirectory|'\TM1Validation_'|TIMST(NOW,'_\Y\m\d\h\i')|'_'|pMonth|'_'|GetProcessName|'.log';
+vRecords=0;
+
+DIMENSIONSORTORDER('GL Dim4','BYNAME','ASCENDING','BYHIERARCHY','ASCENDING');
+DIMENSIONSORTORDER('GL Dim5','BYNAME','ASCENDING','BYHIERARCHY','ASCENDING');
+DIMENSIONSORTORDER('GL Dim6','BYNAME','ASCENDING','BYHIERARCHY','ASCENDING');
+
+SubsetCreate('Version',vSubset,1);
+SubsetElementInsert('Version',vSubset,pVersion,1);
+
+SubsetCreate('Month',vSubset,1);
+SubsetElementInsert('Month',vSubset,vMonth,1);
+
+ViewCreate(vCube,vView,1);
+
+ViewSubsetAssign(vCube,vView, 'Version', vSubset);
+ViewSubsetAssign(vCube,vView, 'Month', vSubset);
+
+ViewZeroOut(vCube,vView);
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+if( DIMIX('GL Product Group',Dim3)=0);
+DIMENSIONELEMENTINSERT('GL Product Group','',Dim3,'n');
+DIMENSIONELEMENTCOMPONENTADD('GL Product Group',Dim3Total,Dim3,1.000000);
+else;
+
+if( ELPARN('GL Product Group',Dim3)>=2 );
+itemreject('Fel');
+endif;
+
+endif;
+
+DIMENSIONELEMENTINSERT('GL Dim4','',Dim4Total,'c');
+DIMENSIONELEMENTINSERT('GL Dim4','',Dim4,'n');
+DIMENSIONELEMENTCOMPONENTADD('GL Dim4',Dim4Total,Dim4,1.000000);
+
+DIMENSIONELEMENTINSERT('GL Dim5','',Dim5Total,'c');
+DIMENSIONELEMENTINSERT('GL Dim5','',Dim5,'n');
+DIMENSIONELEMENTCOMPONENTADD('GL Dim5',Dim5Total,Dim5,1.000000);
+
+DIMENSIONELEMENTINSERT('GL Dim6','',Dim6Total,'c');
+DIMENSIONELEMENTINSERT('GL Dim6','',Dim6,'n');
+DIMENSIONELEMENTCOMPONENTADD('GL Dim6',Dim6Total,Dim6,1.000000);
+
+DIMENSIONELEMENTINSERT('GL Accounting Event','',Dim7Total,'c');
+DIMENSIONELEMENTINSERT('GL Accounting Event','',Dim7,'n');
+DIMENSIONELEMENTCOMPONENTADD('GL Accounting Event',Dim7Total,Dim7,1.000000);
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+
+vRecords=vRecords+1;
+
+
+if(Amount=0);
+itemskip;
+endif;
+
+if(DIMIX('Cost Center', Division|' - '|Dim2 )<>0 );
+vCostcenter=Division|' - '|Dim2;
+else;
+vCostcenter=Division|' - Undef';
+Asciioutput(vFile,Division, Dim1, Dim2, numbertostring(Amount),  Dim2|' Unknown Costcenter');
+endif;
+
+CellIncrementN(Amount,vCube,Dim1,vCostcenter,Dim3,Dim4, Dim5,Dim6,Dim7,vMonth,pVersion,'PnL Input');
+
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Process Execution
+# vRecords=0;
+# vRecords=vRecords+1;
+vMonth=CellGetS('Calendar MM',pVersion, pMonth,'SVALUE');
+
+
+vDivision='Common';
+vClient=if( DIMIX('}Clients',TM1User() )<>0, attrs('}Clients',TM1User(), '}TM1_DefaultDisplayValue'), TM1User);
+CellPutS(vClient ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth ,'Who');
+CellPutS(TIMST(NOW(), '\Y-\m-\d \h:\i') ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'When');
+CellPutS(getProcessErrorFilename ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Error');
+CellIncrementN(1 ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Runs #');
+CellIncrementN(vRecords ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Records #');
+
+
+SaveDataAll;
+#endregion

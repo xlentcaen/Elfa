@@ -1,0 +1,94 @@
+{
+	"@type":"Process",
+	"Name":"Cube.PnL Costs Details",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Cube.PnL Costs Details.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f_ParameterConstraints=e30=\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=33\fColType=827\f",
+		"VarType=32\fColType=827\f"
+	],
+	"DataSource":
+	{
+		"Type":"ODBC",
+		"dataSourceNameForClient":"Elfa DW",
+		"dataSourceNameForServer":"Elfa DW",
+		"password":"wjVCsd]\\t6C6GsH2wWKTnQ4a:]7O>=\\dq6i=cI4H0O?f_@?>>NnYx=pVLR^f?ZBCfIG]0I:e:5eELhnI:i`@<MoFVTE^OUNKRWIQnzz3<na6htvIo`8?pO_a;9:`Oh:Uqlz8fwqhAOSm5Kotc>BAL2DSj>>o7R9YV5h>mA0x48kyPl3M[EP:`9F>Qq:0:5bGLfFi8Mq=",
+		"query":"select \r\nc.Period\r\n,gl.Division +' - '+gl.[Accounting dimension 2] Costcenter\r\n,gl.[Accounting dimension 4] Dim4\r\n,gl.[Accounting dimension 6] Dim6\r\n,gl.[Accounting dimension 1] Account\r\n,sum(gl.[Recorded amount]) Amount\r\n,gl.Division\r\nfrom ELFA.[bus].[Fact_General_ledger] gl\r\ninner join ELFA.bus.Dim_Calendar c on gl.Calendar_key=c.Calendar_key\r\ninner join ELFA.bus.Dim_Accounting_dimension_1 a on gl.Accounting_dimension_1_key=a.Accounting_dimension_1_key\r\nwhere \r\na.[Profit or loss account]=1 and gl.[Accounting dimension 1] <>'8999' and  c.Month='?vMonth?' and c.Year='?vYear?'\r\ngroup by\r\nc.Period, gl.Division, gl.[Accounting dimension 1], gl.[Accounting dimension 2], gl.Division,gl.[Accounting dimension 4]\r\n,gl.[Accounting dimension 6]",
+		"userName":"",
+		"usesUnicode":true
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pVersion",
+			"Prompt":"Version",
+			"Value":"F4 FY24",
+			"Type":"String"
+		},
+		{
+			"Name":"pMonth",
+			"Prompt":"Cal Month",
+			"Value":"202404",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"Mnt",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"CostCenter",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Dim4",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Dim6",
+			"Type":"String",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Account",
+			"Type":"String",
+			"Position":5,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Amount",
+			"Type":"Numeric",
+			"Position":6,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Division",
+			"Type":"String",
+			"Position":7,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

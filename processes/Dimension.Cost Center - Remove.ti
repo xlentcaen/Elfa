@@ -1,0 +1,15 @@
+#region Prolog
+vDim=pDim;
+
+i=1;
+
+
+while( ELCOMPN(vDim, 'Remove')>0 );
+        DimensionElementDelete( vDim, ELCOMP(vDim,'Remove',1) );
+end;
+
+
+#endregion
+#region Metadata
+ 
+#endregion

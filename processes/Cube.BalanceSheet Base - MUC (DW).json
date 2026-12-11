@@ -1,0 +1,101 @@
+{
+	"@type":"Process",
+	"Name":"Cube.BalanceSheet Base - MUC (DW)",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Cube.BalanceSheet Base - MUC (DW).ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f_ParameterConstraints=e30=\f",
+	"VariablesUIData":
+	[
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarType=33\fColType=827\f",
+		"VarType=33\fColType=827\f",
+		"VarType=32\fColType=827\f",
+		"VarName=vVersion\fVarType=32\fColType=827\fVarFormula=vVersion=pVersion;:\fVarFormulaDestination=BOTH\f"
+	],
+	"DataSource":
+	{
+		"Type":"ODBC",
+		"dataSourceNameForClient":"Elfa DW",
+		"dataSourceNameForServer":"Elfa DW",
+		"password":"vueEjo7XOHiOn14G[658b[aAqI1ZL05udxS:0rOS?:?w4?xuQ_=0V=:L9RzkM9^[bNj8FzNa_xLfWfjX0NldOkIOwc`@b?zVs>]x00SKqM01_GlvmHR1Djkh6M3F7vxaoCciWARf]sAVduAm6?P1H[El^BnQvL6`UmL52MIP:aCst4?WoHCrFq5Tbe2Idy_7V@2i<_76",
+		"query":"select \r\ngl.Division\r\n,c.Period\r\n,gl.[Accounting dimension 1] Dim1\r\n,gl.[Accounting dimension 2] Dim2\r\n,sum(gl.[Recorded amount]) LocalAmount\r\n,sum(gl.[Foreign currency amount]) TransAmount\r\n,gl.Currency\r\nfrom ELFA.[bus].[Fact_General_ledger] gl\r\ninner join ELFA.bus.Dim_Calendar c on gl.Calendar_key=c.Calendar_key\r\ninner join ELFA.bus.Dim_Accounting_dimension_1 a on gl.Accounting_dimension_1_key=a.Accounting_dimension_1_key\r\nwhere \r\na.[Balance account]=1 and c.Period='?vCalendar?'\r\ngroup by\r\nc.Period, gl.Division\r\n,gl.[Accounting dimension 1]\r\n,gl.[Accounting dimension 2]\r\n,gl.Currency",
+		"userName":"",
+		"usesUnicode":true
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pVersion",
+			"Prompt":"Version?",
+			"Value":"AC 2026",
+			"Type":"String"
+		},
+		{
+			"Name":"pMonth",
+			"Prompt":"Calendar Month YYYYMM?",
+			"Value":"202601",
+			"Type":"String"
+		},
+		{
+			"Name":"pCurrVersion",
+			"Prompt":"Currency version?",
+			"Value":"BU FY26",
+			"Type":"String"
+		}
+	],
+	"Variables":
+	[
+		{
+			"Name":"Division",
+			"Type":"String",
+			"Position":1,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Period",
+			"Type":"String",
+			"Position":2,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Dim1",
+			"Type":"String",
+			"Position":3,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Dim2",
+			"Type":"String",
+			"Position":4,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"LocalAmount",
+			"Type":"Numeric",
+			"Position":5,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"TransAmount",
+			"Type":"Numeric",
+			"Position":6,
+			"StartByte":0,
+			"EndByte":0
+		},
+		{
+			"Name":"Currency",
+			"Type":"String",
+			"Position":7,
+			"StartByte":0,
+			"EndByte":0
+		}
+	]
+}

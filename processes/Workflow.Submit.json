@@ -1,0 +1,27 @@
+{
+	"@type":"Process",
+	"Name":"Workflow.Submit",
+	"HasSecurityAccess":false,
+	"Code@Code.link":"Workflow.Submit.ti",
+	"UIData":"CubeAction=1511\fDataAction=1503\fCubeLogChanges=0\f",
+	"DataSource":
+	{
+		"Type":"None"
+	},
+	"Parameters":
+	[
+		{
+			"Name":"pApplication",
+			"Prompt":"Application?",
+			"Value":"PnL Costs Workflow",
+			"Type":"String"
+		},
+		{
+			"Name":"pElement",
+			"Prompt":"Element?",
+			"Value":"030 - 100",
+			"Type":"String"
+		}
+	],
+	"Variables":[]
+}

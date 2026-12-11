@@ -1,0 +1,73 @@
+#region Prolog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+pVersion='Actual R12';
+
+if(ATTRn('Version',pVersion,'Actual Flag')=1 );
+else;
+ProcessQuit();
+
+endif;
+
+vPeriodFrom=attrs('Calendar', pMonth, 'R12From');
+vPeriodTo=attrs('Calendar', pMonth, 'R12To');
+
+vCube='Sales Planning';
+vSubset='z'|getProcessName()|pMonth|pVersion;
+vView=vSubset;
+vRecords=0;
+vMonth=CellGetS('Calendar MM',pVersion, DimensionElementPrincipalName('Calendar', pMonth),'SVALUE');
+
+SubsetCreate('Version',vSubset,1);
+SubsetElementInsert('Version',vSubset,pVersion,1);
+
+SubsetCreate('Month',vSubset,1);
+SubsetElementInsert('Month',vSubset,vMonth,1);
+
+ViewCreate(vCube,vView,1);
+
+ViewSubsetAssign(vCube,vView, 'Version', vSubset);
+ViewSubsetAssign(vCube,vView, 'Month', vSubset);
+
+ViewZeroOut(vCube,vView);
+#endregion
+#region Metadata
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+#endregion
+#region Data
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+vRecords=vRecords+1;
+
+vCurrency='LOC';
+vPeriod='Monthly';
+vCategory=if(Category@='','Int', Category);
+
+CellIncrementN(NetLineAmount,vCube,KeyAccount,vCategory,Country,vCurrency, vPeriod,vMonth,pVersion,'Net Line Amount');
+CellIncrementN(Freight,vCube,KeyAccount,vCategory,Country,vCurrency, vPeriod,vMonth,pVersion,'Freight');
+CellIncrementN(PurchaseCost,vCube,KeyAccount,vCategory,Country,vCurrency, vPeriod,vMonth,pVersion,'Purchase Cost');
+CellIncrementN(Bonus,vCube,KeyAccount,vCategory,Country,vCurrency, vPeriod,vMonth,pVersion,'Bonus');
+CellIncrementN(Charge,vCube,KeyAccount,vCategory,Country,vCurrency, vPeriod,vMonth,pVersion,'Charge');
+#endregion
+#region Epilog
+
+#****Begin: Generated Statements***
+#****End: Generated Statements****
+
+#Process Statistics
+vClient=if( DIMIX('}Clients',TM1User() )<>0, attrs('}Clients',TM1User(), '}TM1_DefaultDisplayValue'), TM1User);
+
+vDivision='Common';
+CellPutS(vClient ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth ,'Who');
+CellPutS(TIMST(NOW(), '\Y-\m-\d \h:\i') ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'When');
+CellPutS(getProcessErrorFilename ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Error');
+CellIncrementN(1 ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Runs #');
+CellIncrementN(vRecords ,'System Process Statistics',GetProcessName(), vDivision, pVersion, vMonth , 'Records #');
+
+#endregion

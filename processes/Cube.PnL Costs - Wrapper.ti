@@ -1,0 +1,11 @@
+#region Prolog
+
+vVersion=pVersion;
+vProcess='Cube.PnL Costs';
+iMonth='01';
+
+while( DIMIX('Month',iMonth) <>0 );
+    ExecuteProcess( vProcess, 'pMonth', iMonth,'pVersion', vVersion);
+    iMonth=attrs('Month', iMonth, 'Next');
+end;
+#endregion
