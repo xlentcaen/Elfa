@@ -3,7 +3,7 @@ vDim='Cost Center';
 vDimCAP='CAP Cost Center';
 vDimHR='HR Cost Center';
 vSubset=GetProcessName();
-vFile='c:\Users\secaen\Desktop\'|GetProcessName()|'.csv';
+vFile=GetProcessErrorFileDirectory()|'\'|GetProcessName()|'.csv';
 
 SubsetCreatebyMDX(vSubset, '{TM1FILTERBYLEVEL( {TM1SUBSETALL( [Cost Center] )}, 0)} ' ,1 );
 #SubsetCreate( vDim, vSubset, 1 );
@@ -27,7 +27,7 @@ while(i<=DIMSIZ( 'Version') );
     iVersion=DIMNM( 'Version', i );
     if( DTYPE('Version', iVersion)@='N');
         iAmount=iAmount+abs(CellGetN( 'PnL', CC, 'Total Account', 'LOC', 'Total Year','All Sources', iVersion ) );
-        iAmountBS=iAmountBS+abs(CellGetN( 'BalanceSheet Base', 'Total BS Account',CC, 'Local currency','Mar',iVersion,'Closing Balance') );
+        iAmountBS=iAmountBS+abs(CellGetN( 'BalanceSheet Base', 'Total BS Account',CC, 'Local currency','12',iVersion,'Closing Balance') );
   
         iAmountHR=iAmountHR+abs(CellGetN( 'PnL', CC, 'Total Account', 'LOC', 'Total Year','HR', iVersion ) );
         iAmountCAP=iAmountCAP+abs(CellGetN( 'PnL', CC, 'Total Account', 'LOC', 'Total Year','Capex', iVersion ) );
